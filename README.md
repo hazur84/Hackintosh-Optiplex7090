@@ -4,7 +4,9 @@
 
 EFI de OpenCore para Dell OptiPlex 7090 Micro (Comet Lake, Core i3-10305) con macOS Ventura 13.7.8.
 
-<img src="docs/fotos/acerca-de-esta-mac.png" alt="Acerca de esta Mac en el OptiPlex 7090 Micro: Mac mini 2018, Intel Core i3 a 3.8 GHz, Intel UHD Graphics 630 de 1536 MB, 16 GB de RAM, macOS Ventura 13.7.8" width="35%">
+<img src="docs/fotos/optiplex-7090-micro-puertos.png" alt="Dell OptiPlex 7090 Micro, panel frontal y trasero con los puertos numerados del 1 al 15" width="58%"> <img src="docs/fotos/acerca-de-esta-mac.png" alt="Acerca de esta Mac en el OptiPlex 7090 Micro: Mac mini 2018, Intel Core i3 a 3.8 GHz, Intel UHD Graphics 630 de 1536 MB, 16 GB de RAM, macOS Ventura 13.7.8" width="29%">
+
+<sub>Diagrama de puertos: © Dell Inc. Los dos DisplayPort traseros (14) son donde va el adaptador DP → HDMI pasivo.</sub>
 
 > [!WARNING]
 > **4K solo con un adaptador DisplayPort a HDMI pasivo.** En macOS, el DisplayPort nativo de este equipo **no genera señal 4K** (no da imagen). Conecta un cable o adaptador **pasivo** DP → HDMI en uno de los DisplayPort traseros y llévalo a una entrada HDMI del monitor. Así obtienes **4K a 30 Hz** o **1440p a 60 Hz**. 4K a 60 Hz no es posible en macOS con este equipo, y los adaptadores activos DP → HDMI 2.0 tampoco funcionan.
@@ -58,7 +60,7 @@ Mapa USB y lista PCI en [`docs/`](docs).
 
 ## Video
 
-**Conexión.** Un cable o adaptador **pasivo** DisplayPort → HDMI, desde uno de los DisplayPort traseros hasta una entrada HDMI del monitor. Si no hay imagen, prueba el otro DisplayPort: la config fuerza la salida en el puerto DDI C (conector 1 del framebuffer).
+**Conexión.** Un cable o adaptador **pasivo** DisplayPort → HDMI, desde uno de los dos DisplayPort traseros (número 14 en el diagrama de puertos) hasta una entrada HDMI del monitor. Si no hay imagen, prueba el otro DisplayPort: la config fuerza la salida en el puerto DDI C (conector 1 del framebuffer).
 
 **Por qué no funciona el DisplayPort nativo: el chipset.** El OptiPlex 7090 trae un chipset Intel Q570 (serie 500), y con un procesador Comet Lake el driver de Coffee Lake de macOS lee la línea de detección (hot-plug) en bajo y todas las transferencias AUX de DisplayPort fallan (la lectura DPCD devuelve `0xe00002e2`), así que el enlace nunca se establece. Ninguna combinación de parches de conectores lo arregló. Los adaptadores activos DP → HDMI 2.0 necesitan esa misma negociación, por eso tampoco sirven. Apple nunca usó un procesador Comet Lake con chipset serie 500, y hasta Linux necesitó soporte específico para esta pareja (kernel 5.13).
 
