@@ -5,7 +5,9 @@
 EFI de OpenCore para Dell OptiPlex 7090 Micro (Comet Lake, Core i3-10305) con macOS Ventura 13.7.8.
 
 > [!WARNING]
-> **4K solo con un adaptador DisplayPort a HDMI pasivo.** En macOS, el DisplayPort nativo de este equipo **no genera señal 4K** (no da imagen). Conecta un cable o adaptador **pasivo** DP → HDMI en uno de los DisplayPort traseros y llévalo a una entrada HDMI del monitor. Así obtienes **4K a 30 Hz** o **1440p a 60 Hz**. 4K a 60 Hz no es posible en macOS con este equipo, y los adaptadores activos DP → HDMI 2.0 tampoco funcionan. Detalles en [Video](#video).
+> **4K solo con un adaptador DisplayPort a HDMI pasivo.** En macOS, el DisplayPort nativo de este equipo **no genera señal 4K** (no da imagen). Conecta un cable o adaptador **pasivo** DP → HDMI en uno de los DisplayPort traseros y llévalo a una entrada HDMI del monitor. Así obtienes **4K a 30 Hz** o **1440p a 60 Hz**. 4K a 60 Hz no es posible en macOS con este equipo, y los adaptadores activos DP → HDMI 2.0 tampoco funcionan.
+>
+> **La causa es el chipset que trae el equipo: Intel Q570 (serie 500).** El driver de gráficos de macOS no soporta un procesador Comet Lake (10.ª generación) con un chipset serie 500, porque ninguna Mac usó esa combinación. No es un problema de configuración y no se arregla con parches de OpenCore. Detalles en [Video](#video).
 
 > [!IMPORTANT]
 > **Antes de usarla genera tu propio SMBIOS.** Los campos `MLB`, `ROM`, `SystemSerialNumber` y `SystemUUID` están vacíos a propósito en los tres config (ver [SMBIOS](#smbios)).
@@ -14,7 +16,7 @@ EFI de OpenCore para Dell OptiPlex 7090 Micro (Comet Lake, Core i3-10305) con ma
 
 | Componente | Modelo | Notas |
 |---|---|---|
-| Equipo | Dell OptiPlex 7090 Micro | Chipset Intel Q570 (serie 500) |
+| Equipo | Dell OptiPlex 7090 Micro | Chipset Intel Q570 (serie 500): es la causa de que el DisplayPort nativo no funcione en macOS |
 | CPU | Intel Core i3-10305 (Comet Lake) | Gestión de energía nativa (SSDT-PLUG) |
 | iGPU | Intel UHD Graphics 630 (`8086:9BC8`) | Metal 3, `device-id` falso `0x3E9B`. Salida solo por adaptador DP → HDMI pasivo |
 | RAM | 16 GB | |
@@ -46,8 +48,8 @@ Mapa USB y lista PCI en [`docs/`](docs).
 
 ## Qué no funciona
 
-- **DisplayPort nativo:** no hay imagen en macOS (ver [Video](#video)).
-- **4K a 60 Hz:** la salida que funciona es HDMI 1.4, con un tope de 300 MHz.
+- **DisplayPort nativo:** no hay imagen en macOS por el chipset Intel Q570 (serie 500) del equipo (ver [Video](#video)).
+- **4K a 60 Hz:** por el mismo chipset, la única salida que funciona es HDMI 1.4 a través del adaptador pasivo, con un tope de 300 MHz.
 - **Audio por HDMI:** la salida va en modo DVI.
 - **Wi-Fi 6/6E:** AirportItlwm llega a 802.11ac. AirDrop y Continuity están limitados.
 - **USB-A frontal y uno de los traseros:** solo enlazaron a USB 2.0 en las pruebas (ver [USB](#usb)).
@@ -56,7 +58,7 @@ Mapa USB y lista PCI en [`docs/`](docs).
 
 **Conexión.** Un cable o adaptador **pasivo** DisplayPort → HDMI, desde uno de los DisplayPort traseros hasta una entrada HDMI del monitor. Si no hay imagen, prueba el otro DisplayPort: la config fuerza la salida en el puerto DDI C (conector 1 del framebuffer).
 
-**Por qué no funciona el DisplayPort nativo.** Con el chipset serie 500, el driver de Coffee Lake de macOS lee la línea de detección (hot-plug) en bajo y todas las transferencias AUX de DisplayPort fallan (la lectura DPCD devuelve `0xe00002e2`), así que el enlace nunca se establece. Ninguna combinación de parches de conectores lo arregló. Los adaptadores activos DP → HDMI 2.0 necesitan esa misma negociación, por eso tampoco sirven. Apple nunca usó un procesador Comet Lake con chipset serie 500, y hasta Linux necesitó soporte específico para esta pareja (kernel 5.13).
+**Por qué no funciona el DisplayPort nativo: el chipset.** El OptiPlex 7090 trae un chipset Intel Q570 (serie 500), y con un procesador Comet Lake el driver de Coffee Lake de macOS lee la línea de detección (hot-plug) en bajo y todas las transferencias AUX de DisplayPort fallan (la lectura DPCD devuelve `0xe00002e2`), así que el enlace nunca se establece. Ninguna combinación de parches de conectores lo arregló. Los adaptadores activos DP → HDMI 2.0 necesitan esa misma negociación, por eso tampoco sirven. Apple nunca usó un procesador Comet Lake con chipset serie 500, y hasta Linux necesitó soporte específico para esta pareja (kernel 5.13).
 
 **Lo que hace la config.**
 
