@@ -4,6 +4,8 @@
 
 EFI de OpenCore para Dell OptiPlex 7090 Micro (Comet Lake, Core i3-10305) con macOS Ventura 13.7.8.
 
+<img src="docs/fotos/acerca-de-esta-mac.png" alt="Acerca de esta Mac en el OptiPlex 7090 Micro: Mac mini 2018, Intel Core i3 a 3.8 GHz, Intel UHD Graphics 630 de 1536 MB, 16 GB de RAM, macOS Ventura 13.7.8" width="35%">
+
 > [!WARNING]
 > **4K solo con un adaptador DisplayPort a HDMI pasivo.** En macOS, el DisplayPort nativo de este equipo **no genera señal 4K** (no da imagen). Conecta un cable o adaptador **pasivo** DP → HDMI en uno de los DisplayPort traseros y llévalo a una entrada HDMI del monitor. Así obtienes **4K a 30 Hz** o **1440p a 60 Hz**. 4K a 60 Hz no es posible en macOS con este equipo, y los adaptadores activos DP → HDMI 2.0 tampoco funcionan.
 >
