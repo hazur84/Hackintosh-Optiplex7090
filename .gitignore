@@ -1,0 +1,11 @@
+.DS_Store
+._*
+.Spotlight-V100/
+.Trashes/
+.fseventsd/
+config.plist.antes-*
+*.bak
+Reportes/
+Reportes-OptiPlex/
+actualizacion/
+*.zip

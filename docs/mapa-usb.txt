@@ -1,0 +1,28 @@
+Mapa USB — Dell OptiPlex 7090 Micro (USBMap-7090.kext 2.0, SMBIOS Macmini8,1)
+Controlador: Intel 500 Series USB 3.2 xHCI (8086:43ED) en _SB.PC00.XHCI, 15 puertos, XhciPortLimit desactivado
+
+  conector                        USB2              USB3                    resultado en macOS
+  USB-C frontal                   HS02              SS03 (19)               USB 3
+  USB-A trasero (tres de cuatro)  HS05, HS06, HS09  SS04-SS06 (20-22)       USB 3
+  USB-A trasero (el cuarto)       HS10              probablemente 23 o 24   solo USB 2.0 en las pruebas
+  USB-A frontal                   HS01              probablemente 23 o 24   solo USB 2.0 en las pruebas
+  Bluetooth interno (ranura M.2)  HS14              -                       interno (255)
+  Reservados                      -                 SS01, SS02, SS07, SS08  se conservan (17, 18, 23, 24)
+
+Tipos de conector: 0 = USB 2 tipo A, 3 = USB 3 tipo A, 9 = USB-C con switch, 255 = interno
+
+P|XHCI@14000000|HS01|AppleUSB20XHCIPort|01000000|3
+P|XHCI@14000000|HS02|AppleUSB20XHCIPort|02000000|9
+P|XHCI@14000000|HS05|AppleUSB20XHCIPort|05000000|3
+P|XHCI@14000000|HS06|AppleUSB20XHCIPort|06000000|3
+P|XHCI@14000000|HS09|AppleUSB20XHCIPort|09000000|3
+P|XHCI@14000000|HS10|AppleUSB20XHCIPort|0a000000|3
+P|XHCI@14000000|HS14|AppleUSB20XHCIPort|0e000000|255
+P|XHCI@14000000|SS01|AppleUSB30XHCIPort|11000000|3
+P|XHCI@14000000|SS02|AppleUSB30XHCIPort|12000000|3
+P|XHCI@14000000|SS03|AppleUSB30XHCIPort|13000000|9
+P|XHCI@14000000|SS04|AppleUSB30XHCIPort|14000000|3
+P|XHCI@14000000|SS05|AppleUSB30XHCIPort|15000000|3
+P|XHCI@14000000|SS06|AppleUSB30XHCIPort|16000000|3
+P|XHCI@14000000|SS07|AppleUSB30XHCIPort|17000000|3
+P|XHCI@14000000|SS08|AppleUSB30XHCIPort|18000000|3
